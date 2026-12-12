@@ -6,14 +6,14 @@ A small set of Claude Code hooks and permission rules that catch some common, ac
 
 | Guard | What it is designed to catch |
 |---|---|
-| Destructive deletes | `rm -rf` on broad paths (`/`, `~`, `*`, `..`) and any recursive delete outside the project |
+| Destructive deletes | `rm -r`/`rm -rf` on broad paths (`/`, `~`, `*`, `..`) or on paths outside the project |
 | Git safety | force pushes (`--force-with-lease` stays allowed), direct pushes to protected branches, `reset --hard`, `clean -f`, `commit --no-verify` |
 | Secrets in commits | a commit whose staged changes contain an API key, a token or a private key, or that adds a `.env` file |
 | Secrets in files | writing `.env` files, or file content that contains a key (`.env.example` stays allowed) |
 | Production | any command naming a host listed in `guard_config.json` |
 | Destructive SQL | `DROP DATABASE/SCHEMA/TABLE`, `TRUNCATE` |
 | Reading secrets | deny rules for `.env*`, `secrets/`, keys and cloud credentials |
-| Self-protection | deny rules stop the agent editing `.claude/` (its own hooks, config and settings) |
+| Self-protection | deny rules stop Claude Code's file tools editing `.claude/` (the kit's hooks, config and settings) |
 
 Commands that need judgement (`git push`, `curl`, `wget`) **ask** instead of running silently.
 
