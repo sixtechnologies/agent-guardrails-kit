@@ -1,0 +1,33 @@
+# Project instructions for AI coding agents
+
+<!-- Fill in each [bracket]. Keep this file short: agents read all of it every session. -->
+
+## What this project is
+[One paragraph: what the product does, who uses it, what must never break.]
+
+## Commands
+- Install: `[command]`
+- Run the tests that matter for a change: `[command for one module or file]`
+- Full test suite (before a pull request only): `[command]`
+- Lint and format: `[command]`
+
+## Conventions
+- [Language and framework versions]
+- [Where new code goes; naming; error handling]
+- Tests: every bug fix gets a test that fails before the fix.
+
+## Never do this
+- Never read, write or print secrets. They live in [secret store], not in files.
+- Never run commands against production ([hosts]). Production changes go through a human.
+- Never force-push, rewrite history, or push to [protected branches]. Open a pull request.
+- Never skip hooks (`--no-verify`) or delete or weaken tests to make a build pass.
+- Never add a dependency without saying why in the pull request.
+
+## Working method
+- Before a change: read the code you will touch and its tests. State the plan in a few lines.
+- Make the smallest change that solves the problem. Don't refactor beyond the task.
+- Run only the tests of what you changed while working; run the full suite once before the pull request.
+- Done means: tests pass, the diff is reviewed by you line by line, and the pull request says what was not verified.
+
+## Review gate
+Changes touching [payments, auth, data migrations, tenant isolation] need a second review (a reviewer agent or a human) before merge.

@@ -1,0 +1,5 @@
+{
+  "production_hosts": ["prod.example.com", "10.0.0.5"],
+  "protected_branches": ["main", "master", "production"],
+  "secret_patterns": []
+}
